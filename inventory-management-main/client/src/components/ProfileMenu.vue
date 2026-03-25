@@ -21,7 +21,7 @@
       </svg>
     </button>
 
-    <div v-if="isDropdownOpen" class="dropdown-menu">
+    <div v-if="isDropdownOpen" class="dropdown-menu" :class="{ 'dropdown-up': props.placement === 'up' }">
       <div class="dropdown-header">
         <div class="avatar-large">
           {{ getInitials(currentUser.name) }}
@@ -83,6 +83,13 @@ const { t } = useI18n()
 
 const isDropdownOpen = ref(false)
 const emit = defineEmits(['show-profile-details', 'show-tasks'])
+
+const props = defineProps({
+  placement: {
+    type: String,
+    default: 'down'
+  }
+})
 
 const pendingTaskCount = computed(() => {
   return currentUser.value.tasks.filter(task => task.status === 'pending').length
@@ -277,5 +284,13 @@ const handleLogout = () => {
   border-radius: 12px;
   min-width: 20px;
   text-align: center;
+}
+
+/* Opens upward and left-aligned — used when component is in sidebar footer */
+.dropdown-menu.dropdown-up {
+  top: auto;
+  bottom: calc(100% + 0.5rem);
+  right: auto;
+  left: 0;
 }
 </style>

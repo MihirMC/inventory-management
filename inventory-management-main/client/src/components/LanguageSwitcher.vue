@@ -30,7 +30,7 @@
       </svg>
     </button>
 
-    <div v-if="isDropdownOpen" class="dropdown-menu">
+    <div v-if="isDropdownOpen" class="dropdown-menu" :class="{ 'dropdown-up': props.placement === 'up' }">
       <button
         v-for="locale in availableLocales"
         :key="locale"
@@ -59,6 +59,13 @@ import { ref } from 'vue'
 import { useI18n } from '../composables/useI18n'
 
 const { currentLocale, setLocale, availableLocales, localeName } = useI18n()
+
+const props = defineProps({
+  placement: {
+    type: String,
+    default: 'down'
+  }
+})
 
 const isDropdownOpen = ref(false)
 
@@ -179,5 +186,13 @@ const selectLanguage = (locale) => {
 .check-icon {
   color: #2563eb;
   flex-shrink: 0;
+}
+
+/* Opens upward and left-aligned — used when component is in sidebar footer */
+.dropdown-menu.dropdown-up {
+  top: auto;
+  bottom: calc(100% + 0.5rem);
+  right: auto;
+  left: 0;
 }
 </style>
